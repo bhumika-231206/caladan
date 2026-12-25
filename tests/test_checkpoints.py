@@ -89,6 +89,10 @@ class CheckpointTests(unittest.TestCase):
                 self.assertEqual(original, fingerprint(root))
                 with patch.dict("os.environ", {"OPENBLAS_NUM_THREADS": "79"}):
                     self.assertNotEqual(original, fingerprint(root))
+                with patch.dict("os.environ", {"BLIS_NUM_THREADS": "1"}):
+                    single = fingerprint(root)
+                with patch.dict("os.environ", {"BLIS_NUM_THREADS": "4"}):
+                    self.assertNotEqual(single, fingerprint(root))
                 git.return_value = "next"
                 self.assertNotEqual(original, fingerprint(root))
                 git.return_value = "base"

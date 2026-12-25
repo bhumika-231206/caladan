@@ -65,6 +65,7 @@ def fingerprint(root: Path) -> str:
                     if key.startswith(
                         (
                             "BLAS_",
+                            "BLIS_",
                             "OPENBLAS_",
                             "OMP_",
                             "MKL_",
